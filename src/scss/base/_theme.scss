@@ -1,0 +1,69 @@
+// Designtokens som CSS custom properties.
+// Ljust tema är standard, mörkt tema aktiveras via prefers-color-scheme.
+
+:root {
+  color-scheme: light dark;
+
+  // Färger – ljust tema (kontrast verifierad mot WCAG AA, se README)
+  --color-bg: #fbf6ef;
+  --color-surface: #fff;
+  --color-surface-alt: #f3e9dc;
+  --color-text: #2b1b14;
+  --color-text-muted: #5f4b40;
+  --color-accent: #a3472c;
+  --color-accent-strong: #86381f;
+  --color-on-accent: #fff;
+  --color-secondary: #1f5f6b;
+  --color-border: #dccbb7;
+  --color-focus: #1f5f6b;
+  --color-steam: #a3472c;
+  --color-cup: #2b1b14;
+  --color-saucer: #dccbb7;
+
+  // Typografi
+  --font-body: system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+  --font-heading: "Iowan Old Style", "Palatino Linotype", palatino, georgia, serif;
+  --step-minus-1: clamp(0.875rem, 0.85rem + 0.1vw, 0.95rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --step-2: clamp(1.45rem, 1.25rem + 0.9vw, 2rem);
+  --step-3: clamp(1.9rem, 1.4rem + 2.2vw, 3.25rem);
+  --step-4: clamp(2.4rem, 1.6rem + 3.6vw, 4.75rem);
+
+  // Avstånd (skala i rem)
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: clamp(3rem, 2rem + 4vw, 6rem);
+
+  // Övrigt
+  --container-max: 72rem;
+  --radius-s: 0.375rem;
+  --radius-m: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(43 27 20 / 8%), 0 8px 24px rgb(43 27 20 / 8%);
+  --transition-fast: 180ms ease-out;
+  --header-offset: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1a120e;
+    --color-surface: #251a15;
+    --color-surface-alt: #30231c;
+    --color-text: #f6ede3;
+    --color-text-muted: #cfbdae;
+    --color-accent: #f0a07f;
+    --color-accent-strong: #f6b99e;
+    --color-on-accent: #1a120e;
+    --color-secondary: #8fd0db;
+    --color-border: #4a382e;
+    --color-focus: #ffd27a;
+    --color-steam: #f0a07f;
+    --color-cup: #f6ede3;
+    --color-saucer: #4a382e;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 30%);
+  }
+}

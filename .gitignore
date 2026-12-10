@@ -1,0 +1,21 @@
+# Beroenden
+node_modules/
+
+# Loggar
+npm-debug.log*
+
+# Lighthouse-rapporter (skärmdumpen i docs/ checkas in)
+lighthouse-report*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Lokala miljövariabler
+.env
+.env.*
+
+# Lokala Claude Code-inställningar
+.claude/

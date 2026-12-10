@@ -1,0 +1,85 @@
+@use "../abstracts" as *;
+
+.site-header {
+  @include container;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-l);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-s);
+  background-color: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  border-bottom: 1px solid var(--color-border);
+
+  // Klistrig header bara när det finns gott om höjd (inte vid 200–300 % zoom).
+  @media (width >= 48em) and (height >= 40em) {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    backdrop-filter: blur(8px);
+  }
+
+  &__logo {
+    display: inline-flex;
+    gap: var(--space-xs);
+    align-items: center;
+    min-height: 2.75rem;
+    font-family: var(--font-heading);
+    font-size: var(--step-1);
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  &__logo-icon {
+    width: 1.75rem;
+    height: auto;
+    color: var(--color-accent);
+  }
+}
+
+// Höjden på den klistriga headern så att ankarlänkar inte hamnar under den.
+@media (width >= 48em) and (height >= 40em) {
+  :root {
+    --header-offset: 5rem;
+  }
+}
+
+.site-nav {
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-xs);
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-s);
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: none;
+    border-radius: var(--radius-s);
+
+    // Understrykning som växer fram vid hover/fokus.
+    background-image: linear-gradient(currentcolor, currentcolor);
+    background-repeat: no-repeat;
+    background-position: 50% calc(100% - 0.5rem);
+    background-size: 0% 2px;
+    transition:
+      background-size var(--transition-fast),
+      color var(--transition-fast);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-accent);
+      background-size: calc(100% - 1.5rem) 2px;
+    }
+  }
+}

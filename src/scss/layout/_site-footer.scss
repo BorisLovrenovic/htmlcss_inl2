@@ -1,0 +1,39 @@
+@use "../abstracts" as *;
+
+.site-footer {
+  @include container;
+
+  display: grid;
+  gap: var(--space-s);
+  padding-block: var(--space-xl);
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+
+  @include mq("md") {
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+  }
+
+  &__brand {
+    font-family: var(--font-heading);
+    font-size: var(--step-1);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  &__contact {
+    font-style: normal;
+  }
+
+  &__note {
+    max-width: 40rem;
+    font-size: var(--step-minus-1);
+  }
+
+  &__top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}

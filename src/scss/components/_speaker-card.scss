@@ -1,0 +1,115 @@
+@use "../abstracts" as *;
+
+.speakers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-l);
+}
+
+.speaker-card {
+  display: grid;
+  grid-template:
+    "media" auto
+    "name" auto
+    "role" 1fr
+    "details" auto / minmax(0, 1fr);
+  padding-bottom: var(--space-l);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast);
+
+  &__media {
+    grid-area: media;
+    overflow: hidden;
+    border-radius: var(--radius-m) var(--radius-m) 0 0;
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition:
+      filter var(--transition-fast),
+      transform 400ms ease-out;
+  }
+
+  &__name {
+    grid-area: name;
+    margin-top: var(--space-m);
+    padding-inline: var(--space-l);
+  }
+
+  &__role {
+    grid-area: role;
+    padding-inline: var(--space-l);
+    color: var(--color-text-muted);
+  }
+
+  &__details {
+    display: grid;
+    grid-area: details;
+    gap: var(--space-xs);
+    margin-top: var(--space-s);
+    padding-inline: var(--space-l);
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-height: 2.75rem;
+    font-weight: 700;
+
+    // Pseudo-element: pil som flyttar sig vid hover/fokus. Dold för skärmläsare.
+    &::after {
+      content: "→" / "";
+      margin-left: var(--space-2xs);
+      transition: transform var(--transition-fast);
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      transform: translateX(0.25rem);
+    }
+  }
+
+  // Enheter med riktig muspekare: bilden är svartvit och detaljerna ligger
+  // som ett blad över bilden tills kortet hovras ELLER får fokus (tangentbord).
+  @media (hover: hover) and (pointer: fine) {
+    &__image {
+      filter: grayscale(1) contrast(1.05);
+    }
+
+    &__details {
+      z-index: 1;
+      grid-area: media;
+      align-self: end;
+      margin: var(--space-s);
+      padding: var(--space-s) var(--space-m);
+      background-color: var(--color-surface);
+      border-radius: var(--radius-s);
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      transform: translateY(0.5rem);
+      transition:
+        opacity var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    &:is(:hover, :focus-within) {
+      transform: translateY(-4px);
+    }
+
+    &:is(:hover, :focus-within) &__image {
+      filter: none;
+      transform: scale(1.04);
+    }
+
+    &:is(:hover, :focus-within) &__details {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

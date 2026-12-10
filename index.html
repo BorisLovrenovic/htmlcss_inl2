@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frontend Fika 2027 – konferensen om tillgänglig och snabb webb</title>
+    <meta
+      name="description"
+      content="Frontend Fika 2027 är en endagskonferens i Stockholm om tillgänglig, snabb och mänsklig webb. Sex talare, ett genomtänkt program och fika hela dagen."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a120e" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Hoppa till huvudinnehållet</a>
+
+    <header class="site-header">
+      <a class="site-header__logo" href="#hem">
+        <svg
+          class="site-header__logo-icon"
+          viewBox="0 0 32 32"
+          width="32"
+          height="32"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M5 12h18v9a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z" fill="currentColor" />
+          <path
+            d="M23 14h2a3 3 0 0 1 0 6h-2"
+            stroke="currentColor"
+            stroke-width="2.5"
+            fill="none"
+          />
+        </svg>
+        Frontend Fika
+      </a>
+      <nav class="site-nav" aria-label="Huvudmeny">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#program">Program</a></li>
+          <li><a class="site-nav__link" href="#talare">Talare</a></li>
+          <li><a class="site-nav__link" href="#biljetter">Biljetter</a></li>
+          <li><a class="site-nav__link" href="#praktiskt">Praktiskt</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="hem" aria-labelledby="hero-title">
+        <div class="hero__content">
+          <p class="hero__eyebrow">
+            <time datetime="2027-04-22">22 april 2027</time> · Kafferosteriet, Stockholm
+          </p>
+          <h1 class="hero__title" id="hero-title">
+            Frontend Fika <span class="hero__year">2027</span>
+          </h1>
+          <p class="hero__lead">
+            En dag om tillgänglig, snabb och mänsklig webb. Sex talare som bygger saker på riktigt,
+            ett program utan säljpitchar – och tid att faktiskt prata med varandra över en kopp
+            kaffe.
+          </p>
+          <ul class="hero__actions">
+            <li><a class="button button--primary" href="#biljetter">Köp biljett</a></li>
+            <li><a class="button button--secondary" href="#program">Se programmet</a></li>
+          </ul>
+          <dl class="hero__facts">
+            <div class="hero__fact">
+              <dt class="hero__fact-label">Talare</dt>
+              <dd class="hero__fact-value">6</dd>
+            </div>
+            <div class="hero__fact">
+              <dt class="hero__fact-label">Platser</dt>
+              <dd class="hero__fact-value">300</dd>
+            </div>
+            <div class="hero__fact">
+              <dt class="hero__fact-label">Koppar kaffe</dt>
+              <dd class="hero__fact-value">∞</dd>
+            </div>
+          </dl>
+        </div>
+        <svg
+          class="hero__illustration"
+          viewBox="0 0 240 240"
+          width="240"
+          height="240"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <g class="hero__steam">
+            <path class="hero__steam-line" d="M86 92c-12-14 12-26 0-40s12-26 0-40" />
+            <path class="hero__steam-line" d="M120 92c-12-14 12-26 0-40s12-26 0-40" />
+            <path class="hero__steam-line" d="M154 92c-12-14 12-26 0-40s12-26 0-40" />
+          </g>
+          <ellipse class="hero__saucer" cx="120" cy="214" rx="100" ry="16" />
+          <path class="hero__cup" d="M44 104h152v52a54 54 0 0 1-54 54h-44a54 54 0 0 1-54-54z" />
+          <path
+            class="hero__cup-handle"
+            d="M196 120h10a22 22 0 0 1 0 44h-14"
+            fill="none"
+            stroke-width="12"
+          />
+        </svg>
+      </section>
+      <section class="section" id="program" aria-labelledby="program-title">
+        <header class="section__header">
+          <p class="section__eyebrow">Torsdag 22 april</p>
+          <h2 class="section__title" id="program-title">Program</h2>
+          <p class="section__intro">
+            Sex föreläsningar på 45 minuter, med gott om pauser emellan. Alla pass skrivtolkas och
+            spelas in.
+          </p>
+        </header>
+        <ol class="schedule">
+          <li class="schedule__item schedule__item--break">
+            <p class="schedule__time">
+              <time datetime="08:00">08:00</time>–<time datetime="09:00">09:00</time>
+            </p>
+            <h3 class="schedule__title">Registrering och frukostfika</h3>
+            <p class="schedule__description">
+              Hämta din namnbricka, ta en kaffe och hitta en plats i salen.
+            </p>
+          </li>
+          <li class="schedule__item" id="pass-tangentbord">
+            <p class="schedule__time">
+              <time datetime="09:00">09:00</time>–<time datetime="09:45">09:45</time>
+            </p>
+            <h3 class="schedule__title">Tangentbordet först: när fokus blir en designfråga</h3>
+            <p class="schedule__speaker">
+              Amira Haddad<span class="schedule__role">, tillgänglighetskonsult</span>
+            </p>
+            <p class="schedule__description">
+              Hur upplevs din sajt av någon som aldrig rör musen? Amira går igenom fokusordning,
+              synliga fokusmarkeringar och de vanligaste fällorna i komponentbibliotek – med
+              live-demo i skärmläsare.
+            </p>
+          </li>
+          <li class="schedule__item" id="pass-prestanda">
+            <p class="schedule__time">
+              <time datetime="10:00">10:00</time>–<time datetime="10:45">10:45</time>
+            </p>
+            <h3 class="schedule__title">Varje kilobyte räknas: Core Web Vitals i verkligheten</h3>
+            <p class="schedule__speaker">
+              Johan Lindqvist<span class="schedule__role">, prestandaingenjör</span>
+            </p>
+            <p class="schedule__description">
+              Johan visar hur ett e-handelsteam halverade sin LCP på mobil utan att skriva om en
+              enda komponent – och varför Lighthouse-poängen aldrig är hela sanningen.
+            </p>
+          </li>
+          <li class="schedule__item schedule__item--break">
+            <p class="schedule__time">
+              <time datetime="10:45">10:45</time>–<time datetime="11:15">11:15</time>
+            </p>
+            <h3 class="schedule__title">Förmiddagsfika</h3>
+            <p class="schedule__description">
+              Kanelbullar, nybryggt kaffe från rosteriet och tid att prata med talarna.
+            </p>
+          </li>
+          <li class="schedule__item" id="pass-designsystem">
+            <p class="schedule__time">
+              <time datetime="11:15">11:15</time>–<time datetime="12:00">12:00</time>
+            </p>
+            <h3 class="schedule__title">Designsystem som håller i tio år</h3>
+            <p class="schedule__speaker">
+              Saga Nilsson<span class="schedule__role">, design system lead</span>
+            </p>
+            <p class="schedule__description">
+              Tokens, namngivning och förvaltning: Saga delar lärdomar från ett designsystem som har
+              överlevt tre omorganisationer och två ramverksbyten.
+            </p>
+          </li>
+          <li class="schedule__item schedule__item--break">
+            <p class="schedule__time">
+              <time datetime="12:00">12:00</time>–<time datetime="13:00">13:00</time>
+            </p>
+            <h3 class="schedule__title">Lunch</h3>
+            <p class="schedule__description">
+              Vegetarisk buffé. Meddela allergier när du bokar din biljett.
+            </p>
+          </li>
+          <li class="schedule__item" id="pass-modern-css">
+            <p class="schedule__time">
+              <time datetime="13:00">13:00</time>–<time datetime="13:45">13:45</time>
+            </p>
+            <h3 class="schedule__title">
+              Modern CSS: container queries, :has() och cascade layers
+            </h3>
+            <p class="schedule__speaker">
+              Mateo Rivera<span class="schedule__role">, CSS-utvecklare och lärare</span>
+            </p>
+            <p class="schedule__description">
+              Mindre JavaScript, mer CSS. Mateo bygger en responsiv komponent från grunden och visar
+              vilka nya CSS-funktioner som går att använda i produktion redan idag.
+            </p>
+          </li>
+          <li class="schedule__item" id="pass-anvandare">
+            <p class="schedule__time">
+              <time datetime="14:00">14:00</time>–<time datetime="14:45">14:45</time>
+            </p>
+            <h3 class="schedule__title">Så pratar dina användare – och varför ni inte lyssnar</h3>
+            <p class="schedule__speaker">
+              Linnea Berg<span class="schedule__role">, UX-researcher</span>
+            </p>
+            <p class="schedule__description">
+              Korta användarintervjuer och enkel analysdata kan vända upp och ner på en backlog.
+              Linnea visar hur du samlar insikterna och får teamet att agera på dem.
+            </p>
+          </li>
+          <li class="schedule__item" id="pass-ai">
+            <p class="schedule__time">
+              <time datetime="15:00">15:00</time>–<time datetime="15:45">15:45</time>
+            </p>
+            <h3 class="schedule__title">AI i frontend-teamet: verktyg, inte autopilot</h3>
+            <p class="schedule__speaker">
+              Elias Okafor<span class="schedule__role">, tech lead</span>
+            </p>
+            <p class="schedule__description">
+              Var sparar AI-assistenter faktiskt tid, och var skapar de ny teknisk skuld? Elias
+              berättar vilka granskningsrutiner som gjorde skillnad i hans team.
+            </p>
+          </li>
+          <li class="schedule__item schedule__item--break">
+            <p class="schedule__time">
+              <time datetime="17:00">17:00</time>–<time datetime="20:00">20:00</time>
+            </p>
+            <h3 class="schedule__title">After work</h3>
+            <p class="schedule__description">
+              Mingel, musik och smårätter i rosteriets bar. Ingår i biljetten Konferens + After
+              work.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section class="section" id="talare" aria-labelledby="talare-title">
+        <header class="section__header">
+          <p class="section__eyebrow">Sex röster</p>
+          <h2 class="section__title" id="talare-title">Talare</h2>
+          <p class="section__intro">
+            Praktiker som bygger, mäter och förvaltar webben varje dag. För muspekaren över ett
+            kort, eller tabba dit, för att se vad de pratar om.
+          </p>
+        </header>
+        <ul class="speakers">
+          <li class="speaker-card">
+            <picture class="speaker-card__media">
+              <source
+                type="image/avif"
+                srcset="
+                  img/speakers/amira-haddad-400.avif 400w,
+                  img/speakers/amira-haddad-800.avif 800w
+                "
+                sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw"
+              />
+              <source
+                type="image/webp"
+                srcset="
+                  img/speakers/amira-haddad-400.webp 400w,
+                  img/speakers/amira-haddad-800.webp 800w
+                "
+                sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw"
+              />
+              <img
+                class="speaker-card__image"
+                src="img/speakers/amira-haddad-400.webp"
+                alt="Illustrerat porträtt av Amira Haddad"
+                width="400"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <h3 class="speaker-card__name">Amira Haddad</h3>
+            <p class="speaker-card__role">Tillgänglighetskonsult på Inkludera</p>
+            <div class="speaker-card__details">
+              <p class="speaker-card__talk">
+                Talar om <strong>Tangentbordet först</strong> kl.
+                <time datetime="09:00">09:00</time>
+              </p>
+              <a class="speaker-card__link" href="#pass-tangentbord"
+                >Till passet<span class="visually-hidden"> med Amira Haddad</span></a
+              >
+            </div>
+          </li>
+          <li class="speaker-card">
+            <picture class="speaker-card__media">
+              <source
+                type="image/avif"
+                srcset="
+                  img/speakers/johan-lindqvist-400.avif 400w,
+                  img/speakers/johan-lindqvist-800.avif 800w
+                "
+                sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw"
+              />
+              <source
+                type="image/webp"
+                srcset="
+                  img/speakers/johan-lindqvist-400.webp 400w,
+                  img/speakers/johan-lindqvist-800.webp 800w
+                "
+                sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw"
+              />
+              <img
+                class="speaker-card__image"
+                src="img/speakers/johan-lindqvist-400.webp"
+                alt="Illustrerat porträtt av Johan Lindqvist"
+                width="400"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <h3 class="speaker-card__name">Johan Lindqvist</h3>
+            <p class="speaker-card__role">Prestandaingenjör på Snabbhandel</p>
+            <div class="speaker-card__details">
+              <p class="speaker-card__talk">
+                Talar om <strong>Varje kilobyte räknas</strong> kl.
+                <time datetime="10:00">10:00</time>
+              </p>
+              <a class="speaker-card__link" href="#pass-prestanda"
+                >Till passet<span class="visually-hidden"> med Johan Lindqvist</span></a
+              >
+            </div>
+          </li>
+          <li class="speaker-card">
+            <picture class="speaker-card__media">
+              <source
+                type="image/avif"
+                srcset="
+                  img/speakers/saga-nilsson-400.avif 400w,
+                  img/speakers/saga-nilsson-800.avif 800w
+                "
+                sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw"
+              />
+              <source
+                type="image/webp"
+                srcset="
+                  img/speakers/saga-nilsson-400.webp 400w,
+                  img/speakers/saga-nilsson-800.webp 800w
+                "
+                sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw"
+              />
+              <img
+                class="speaker-card__image"
+                src="img/speakers/saga-nilsson-400.webp"
+                alt="Illustrerat porträtt av Saga Nilsson"
+                width="400"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <h3 class="speaker-card__name">Saga Nilsson</h3>
+            <p class="speaker-card__role">Design system lead på Nordbanken</p>
+            <div class="speaker-card__details">
+              <p class="speaker-card__talk">
+                Talar om <strong>Designsystem som håller i tio år</strong> kl.
+                <time datetime="11:15">11:15</time>
+              </p>
+              <a class="speaker-card__link" href="#pass-designsystem"
+                >Till passet<span class="visually-hidden"> med Saga Nilsson</span></a
+              >
+            </div>
+          </li>
+          <li class="speaker-card">
+            <picture class="speaker-card__media">
+              <source
+                type="image/avif"
+                srcset="
+                  img/speakers/mateo-rivera-400.avif 400w,
+                  img/speakers/mateo-rivera-800.avif 800w
+                "
+                sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw"
+              />
+              <source
+                type="image/webp"
+                srcset="
+                  img/speakers/mateo-rivera-400.webp 400w,
+                  img/speakers/mateo-rivera-800.webp 800w
+                "
+                sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw"
+              />
+              <img
+                class="speaker-card__image"
+                src="img/speakers/mateo-rivera-400.webp"
+                alt="Illustrerat porträtt av Mateo Rivera"
+                width="400"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <h3 class="speaker-card__name">Mateo Rivera</h3>
+            <p class="speaker-card__role">CSS-utvecklare och lärare</p>
+            <div class="speaker-card__details">
+              <p class="speaker-card__talk">
+                Talar om <strong>Modern CSS</strong> kl. <time datetime="13:00">13:00</time>
+              </p>
+              <a class="speaker-card__link" href="#pass-modern-css"
+                >Till passet<span class="visually-hidden"> med Mateo Rivera</span></a
+              >
+            </div>
+          </li>
+          <li class="speaker-card">
+            <picture class="speaker-card__media">
+              <source
+                type="image/avif"
+                srcset="
+                  img/speakers/linnea-berg-400.avif 400w,
+                  img/speakers/linnea-berg-800.avif 800w
+                "
+                sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw"
+              />
+              <source
+                type="image/webp"
+                srcset="
+                  img/speakers/linnea-berg-400.webp 400w,
+                  img/speakers/linnea-berg-800.webp 800w
+                "
+                sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw"
+              />
+              <img
+                class="speaker-card__image"
+                src="img/speakers/linnea-berg-400.webp"
+                alt="Illustrerat porträtt av Linnea Berg"
+                width="400"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <h3 class="speaker-card__name">Linnea Berg</h3>
+            <p class="speaker-card__role">UX-researcher på Vårdappen</p>
+            <div class="speaker-card__details">
+              <p class="speaker-card__talk">
+                Talar om <strong>Så pratar dina användare</strong> kl.
+                <time datetime="14:00">14:00</time>
+              </p>
+              <a class="speaker-card__link" href="#pass-anvandare"
+                >Till passet<span class="visually-hidden"> med Linnea Berg</span></a
+              >
+            </div>
+          </li>
+          <li class="speaker-card">
+            <picture class="speaker-card__media">
+              <source
+                type="image/avif"
+                srcset="
+                  img/speakers/elias-okafor-400.avif 400w,
+                  img/speakers/elias-okafor-800.avif 800w
+                "
+                sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw"
+              />
+              <source
+                type="image/webp"
+                srcset="
+                  img/speakers/elias-okafor-400.webp 400w,
+                  img/speakers/elias-okafor-800.webp 800w
+                "
+                sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw"
+              />
+              <img
+                class="speaker-card__image"
+                src="img/speakers/elias-okafor-400.webp"
+                alt="Illustrerat porträtt av Elias Okafor"
+                width="400"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <h3 class="speaker-card__name">Elias Okafor</h3>
+            <p class="speaker-card__role">Tech lead på Molnbyrån</p>
+            <div class="speaker-card__details">
+              <p class="speaker-card__talk">
+                Talar om <strong>AI i frontend-teamet</strong> kl.
+                <time datetime="15:00">15:00</time>
+              </p>
+              <a class="speaker-card__link" href="#pass-ai"
+                >Till passet<span class="visually-hidden"> med Elias Okafor</span></a
+              >
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="section" id="biljetter" aria-labelledby="biljetter-title">
+        <header class="section__header">
+          <p class="section__eyebrow">300 platser</p>
+          <h2 class="section__title" id="biljetter-title">Biljetter</h2>
+          <p class="section__intro">
+            Alla priser är inklusive moms. Bokningen sker via mejl och du får en faktura med 30
+            dagars betalningstid.
+          </p>
+        </header>
+        <ul class="tickets">
+          <li class="ticket">
+            <h3 class="ticket__name">Student</h3>
+            <p class="ticket__price"><data value="495">495</data> kr</p>
+            <p class="ticket__description">
+              För dig som studerar minst halvtid. Ta med giltig studentlegitimation.
+            </p>
+            <ul class="ticket__features">
+              <li class="ticket__feature">Alla sex föreläsningar</li>
+              <li class="ticket__feature">Frukost, lunch och fika</li>
+              <li class="ticket__feature">Inspelningar i 30 dagar</li>
+            </ul>
+            <a
+              class="button button--secondary ticket__cta"
+              href="mailto:biljetter@frontendfika.example?subject=Studentbiljett"
+              >Boka studentbiljett</a
+            >
+          </li>
+          <li class="ticket">
+            <h3 class="ticket__name">Konferens</h3>
+            <p class="ticket__price"><data value="2495">2 495</data> kr</p>
+            <p class="ticket__description">Hela konferensdagen för dig som jobbar med webb.</p>
+            <ul class="ticket__features">
+              <li class="ticket__feature">Alla sex föreläsningar</li>
+              <li class="ticket__feature">Frukost, lunch och fika</li>
+              <li class="ticket__feature">Inspelningar i 12 månader</li>
+              <li class="ticket__feature">Talarnas presentationer</li>
+            </ul>
+            <a
+              class="button button--secondary ticket__cta"
+              href="mailto:biljetter@frontendfika.example?subject=Konferensbiljett"
+              >Boka konferensbiljett</a
+            >
+          </li>
+          <li class="ticket ticket--featured">
+            <h3 class="ticket__name">Konferens + After work</h3>
+            <p class="ticket__badge">Populärast</p>
+            <p class="ticket__price"><data value="2995">2 995</data> kr</p>
+            <p class="ticket__description">
+              Allt i konferensbiljetten, plus kvällen i rosteriets bar.
+            </p>
+            <ul class="ticket__features">
+              <li class="ticket__feature">Allt i Konferens</li>
+              <li class="ticket__feature">After work 17:00–20:00</li>
+              <li class="ticket__feature">Smårätter och två drinkbiljetter</li>
+              <li class="ticket__feature">Mingel med talarna</li>
+            </ul>
+            <a
+              class="button button--primary ticket__cta"
+              href="mailto:biljetter@frontendfika.example?subject=Konferens%20och%20after%20work"
+              >Boka konferens + after work</a
+            >
+          </li>
+          <li class="ticket">
+            <h3 class="ticket__name">Utställare</h3>
+            <p class="ticket__price"><data value="14900">14 900</data> kr</p>
+            <p class="ticket__description">
+              Monterplats i foajén för företag som vill träffa frontendutvecklare.
+            </p>
+            <ul class="ticket__features">
+              <li class="ticket__feature">Monterplats 2 × 2 meter</li>
+              <li class="ticket__feature">Två konferensbiljetter</li>
+              <li class="ticket__feature">Logotyp på sajten</li>
+              <li class="ticket__feature">El och wifi i montern</li>
+            </ul>
+            <a
+              class="button button--secondary ticket__cta"
+              href="mailto:biljetter@frontendfika.example?subject=Utst%C3%A4llare"
+              >Boka monterplats</a
+            >
+          </li>
+        </ul>
+      </section>
+      <section class="section" id="praktiskt" aria-labelledby="praktiskt-title">
+        <header class="section__header">
+          <p class="section__eyebrow">Bra att veta</p>
+          <h2 class="section__title" id="praktiskt-title">Praktisk information</h2>
+          <p class="section__intro">
+            Kafferosteriet ligger mitt i city, tre minuters promenad från Centralstationen.
+          </p>
+        </header>
+        <div class="practical">
+          <dl class="practical__facts">
+            <div class="practical__fact">
+              <dt class="practical__term">Datum</dt>
+              <dd class="practical__detail">
+                <time datetime="2027-04-22">Torsdag 22 april 2027</time>
+              </dd>
+            </div>
+            <div class="practical__fact">
+              <dt class="practical__term">Tider</dt>
+              <dd class="practical__detail">
+                Dörrarna öppnar 08:00. Första passet startar 09:00 och after work pågår 17:00–20:00.
+              </dd>
+            </div>
+            <div class="practical__fact">
+              <dt class="practical__term">Adress</dt>
+              <dd class="practical__detail">
+                Kafferosteriet<br />
+                Bryggargatan 14<br />
+                111 21 Stockholm
+              </dd>
+            </div>
+            <div class="practical__fact">
+              <dt class="practical__term">Hitta hit</dt>
+              <dd class="practical__detail">
+                Tunnelbana, pendeltåg och regionaltåg till T-Centralen. Buss 53 stannar ett kvarter
+                bort. Det finns inga parkeringsplatser vid lokalen.
+              </dd>
+            </div>
+            <div class="practical__fact">
+              <dt class="practical__term">Tillgänglighet</dt>
+              <dd class="practical__detail">
+                Hela lokalen nås utan trappsteg via hiss. Salen har hörslinga och alla pass
+                skrivtolkas.
+              </dd>
+            </div>
+            <div class="practical__fact">
+              <dt class="practical__term">Mat och dryck</dt>
+              <dd class="practical__detail">
+                Frukost, lunch och fika ingår. Maten är vegetarisk, och veganska alternativ finns.
+              </dd>
+            </div>
+          </dl>
+          <figure class="practical__map">
+            <picture>
+              <source
+                type="image/avif"
+                srcset="img/map/venue-map-800.avif 800w, img/map/venue-map-1200.avif 1200w"
+                sizes="(min-width: 64em) 36rem, 100vw"
+              />
+              <source
+                type="image/webp"
+                srcset="img/map/venue-map-800.webp 800w, img/map/venue-map-1200.webp 1200w"
+                sizes="(min-width: 64em) 36rem, 100vw"
+              />
+              <img
+                class="practical__map-image"
+                src="img/map/venue-map-800.webp"
+                alt="Karta över kvarteren runt Kafferosteriet på Bryggargatan, mellan Vasagatan och Drottninggatan. T-Centralen ligger vid Vasagatan, sydväst om lokalen, och hållplatsen för buss 53 ligger ett kvarter österut. Kungsträdgården ligger åt öster och Riddarfjärden i söder."
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption class="practical__caption">
+              Illustrerad karta, inte skalenlig.
+              <a href="https://www.openstreetmap.org/search?query=Bryggargatan%2014%2C%20Stockholm"
+                >Öppna adressen i OpenStreetMap</a
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer__brand">Frontend Fika 2027</p>
+      <address class="site-footer__contact">
+        Frågor? Mejla oss på
+        <a href="mailto:hej@frontendfika.example">hej@frontendfika.example</a>
+      </address>
+      <p class="site-footer__note">
+        Frontend Fika är en fiktiv konferens skapad som skoluppgift. Alla talare, bilder och priser
+        är påhittade.
+      </p>
+      <p><a class="site-footer__top" href="#hem">Tillbaka till toppen</a></p>
+    </footer>
+  </body>
+</html>

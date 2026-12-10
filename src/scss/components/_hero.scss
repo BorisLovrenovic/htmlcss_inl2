@@ -1,0 +1,124 @@
+@use "../abstracts" as *;
+
+.hero {
+  @include container;
+
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+  padding-block: var(--space-2xl);
+
+  @include mq("md") {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  &__eyebrow {
+    margin-bottom: var(--space-s);
+    font-weight: 700;
+    color: var(--color-secondary);
+  }
+
+  &__title {
+    font-size: var(--step-4);
+    line-height: 1.05;
+  }
+
+  &__year {
+    display: block;
+    color: var(--color-accent);
+  }
+
+  &__lead {
+    max-width: 38rem;
+    margin-top: var(--space-l);
+    font-size: var(--step-1);
+    color: var(--color-text-muted);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-top: var(--space-xl);
+  }
+
+  &__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-l) var(--space-xl);
+    margin-top: var(--space-xl);
+  }
+
+  &__fact-label {
+    font-size: var(--step-minus-1);
+    color: var(--color-text-muted);
+  }
+
+  &__fact-value {
+    font-family: var(--font-heading);
+    font-size: var(--step-2);
+    font-weight: 700;
+  }
+
+  // Liten på mobil så att rubrik och knappar syns direkt, större från tablet.
+  &__illustration {
+    width: min(100%, 9rem);
+    height: auto;
+    justify-self: center;
+
+    @include mq("md") {
+      width: min(100%, 18rem);
+    }
+  }
+
+  &__cup {
+    fill: var(--color-cup);
+  }
+
+  &__cup-handle {
+    stroke: var(--color-cup);
+  }
+
+  &__saucer {
+    fill: var(--color-saucer);
+  }
+
+  &__steam-line {
+    fill: none;
+    stroke: var(--color-steam);
+    stroke-width: 6;
+    stroke-linecap: round;
+    opacity: 0.7;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+
+    @include motion-safe {
+      animation: steam-rise 3.2s ease-in-out infinite;
+    }
+
+    // Strukturella pseudoklasser förskjuter ångan så att den inte pulserar i takt.
+    &:nth-child(2) {
+      animation-delay: -1.1s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: -2.2s;
+    }
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scaleY(0.85);
+  }
+
+  35% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scaleY(1.1);
+  }
+}

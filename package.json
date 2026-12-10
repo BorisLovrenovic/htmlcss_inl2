@@ -1,0 +1,24 @@
+{
+  "name": "frontend-fika-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One-pager för den fiktiva konferensen Frontend Fika 2027.",
+  "scripts": {
+    "build": "sass src/scss/main.scss css/main.css --style=compressed --no-source-map",
+    "watch": "sass src/scss/main.scss css/main.css --watch",
+    "images": "node scripts/generate-images.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:css": "stylelint \"src/scss/**/*.scss\"",
+    "lint:html": "html-validate index.html",
+    "lint": "npm run lint:css && npm run lint:html && npm run format:check"
+  },
+  "devDependencies": {
+    "html-validate": "^10.9.0",
+    "prettier": "^3.10.2",
+    "sass": "^1.109.0",
+    "sharp": "^0.35.6",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard-scss": "^17.0.0"
+  }
+}

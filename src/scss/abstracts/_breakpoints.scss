@@ -1,0 +1,21 @@
+@use "sass:map";
+
+// Mobile first: brytpunkter i em så att de följer användarens textstorlek och zoom.
+$breakpoints: (
+  "sm": 40em,
+  "md": 48em,
+  "lg": 64em,
+  "xl": 90em,
+);
+
+/// Media query från en namngiven brytpunkt och uppåt.
+/// @example scss - @include mq("md") { ... }
+@mixin mq($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Okänd brytpunkt `#{$name}`. Välj en av: #{map.keys($breakpoints)}";
+  }
+
+  @media (width >= map.get($breakpoints, $name)) {
+    @content;
+  }
+}

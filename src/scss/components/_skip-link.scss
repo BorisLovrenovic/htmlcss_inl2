@@ -1,0 +1,23 @@
+@use "../abstracts" as *;
+
+.skip-link {
+  @include visually-hidden;
+
+  &:focus-visible {
+    position: fixed;
+    z-index: 100;
+    top: var(--space-s);
+    left: var(--space-s);
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: var(--space-s) var(--space-m);
+    overflow: visible;
+    clip-path: none;
+    font-weight: 700;
+    color: var(--color-on-accent);
+    white-space: normal;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-s);
+  }
+}

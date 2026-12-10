@@ -1,0 +1,85 @@
+@use "../abstracts" as *;
+
+.schedule {
+  display: grid;
+  gap: var(--space-m);
+  max-width: 56rem;
+
+  &__item {
+    position: relative;
+    display: grid;
+    gap: var(--space-2xs) var(--space-l);
+    padding: var(--space-l);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+
+    // Accentlist i kanten på föreläsningar (pseudo-element).
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: var(--space-l);
+      left: -1px;
+      width: 4px;
+      background-color: var(--color-accent);
+      border-radius: 0 var(--radius-s) var(--radius-s) 0;
+    }
+
+    @include mq("md") {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
+
+    &--break {
+      background-color: transparent;
+      border-style: dashed;
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+
+  // Tiden ligger i en egen kolumn från tablet och uppåt och spänner över alla rader.
+  &__time {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--color-secondary);
+
+    @include mq("md") {
+      grid-row: 1 / span 3;
+    }
+  }
+
+  &__title,
+  &__speaker,
+  &__description {
+    @include mq("md") {
+      grid-column: 2;
+    }
+  }
+
+  &__speaker {
+    font-weight: 600;
+  }
+
+  &__role {
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  &__description {
+    margin-top: var(--space-xs);
+    color: var(--color-text-muted);
+  }
+
+  // Barnselektor: pausernas rubriker är tonade och mindre.
+  &__item--break > &__title {
+    font-size: var(--step-0);
+  }
+
+  // Ankarlänk från talarkortet: markera passet som pekas ut i URL:en.
+  &__item:target {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+}

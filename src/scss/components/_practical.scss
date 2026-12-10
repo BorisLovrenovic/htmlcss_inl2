@@ -1,0 +1,70 @@
+@use "../abstracts" as *;
+
+.practical {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+
+  @include mq("lg") {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  &__facts {
+    display: grid;
+    gap: var(--space-l);
+
+    @include mq("sm") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__fact {
+    padding-top: var(--space-s);
+    border-top: 2px solid var(--color-border);
+  }
+
+  // Barnselektor + :first-child: den första faktarutan får accentfärg.
+  &__facts > &__fact:first-child {
+    border-top-color: var(--color-accent);
+  }
+
+  &__term {
+    font-weight: 700;
+  }
+
+  &__detail {
+    color: var(--color-text-muted);
+  }
+
+  &__map {
+    padding: var(--space-s);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+  }
+
+  &__map-image {
+    width: 100%;
+    border-radius: var(--radius-s);
+  }
+
+  &__caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-s);
+    justify-content: space-between;
+    margin-top: var(--space-s);
+    font-size: var(--step-minus-1);
+    color: var(--color-text-muted);
+
+    a {
+      padding-block: var(--space-2xs);
+    }
+
+    // Attributselektor: externa länkar markeras med en pil.
+    a[href^="https://"]::after {
+      content: " ↗" / "";
+    }
+  }
+}

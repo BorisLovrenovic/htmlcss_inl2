@@ -1,0 +1,82 @@
+@use "../abstracts" as *;
+
+.tickets {
+  display: grid;
+  gap: var(--space-l);
+
+  // Explicita kolumner (1 → 2 → 4) så att inget kort blir ensamt på en rad.
+  @include mq("sm") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq("lg") {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ticket {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-l);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+
+  &--featured {
+    border: 2px solid var(--color-accent);
+    box-shadow: var(--shadow-card);
+  }
+
+  &__badge {
+    order: -1;
+    align-self: flex-start;
+    padding: var(--space-2xs) var(--space-s);
+    font-size: var(--step-minus-1);
+    font-weight: 700;
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+    border-radius: 999px;
+  }
+
+  &__price {
+    font-family: var(--font-heading);
+    font-size: var(--step-2);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__description {
+    color: var(--color-text-muted);
+  }
+
+  &__features {
+    display: grid;
+    gap: var(--space-xs);
+    margin-block: var(--space-xs) var(--space-m);
+  }
+
+  &__feature {
+    display: flex;
+    gap: var(--space-xs);
+
+    // Pseudo-element: bock framför varje förmån, dold för skärmläsare.
+    &::before {
+      content: "✓" / "";
+      flex-shrink: 0;
+      font-weight: 700;
+      color: var(--color-secondary);
+    }
+  }
+
+  // Knappen trycks alltid ner till kortets botten så att korten linjerar.
+  &__cta {
+    margin-top: auto;
+  }
+
+  // Attributselektor: bokningsknappar som öppnar e-post får en kuvertikon.
+  &__cta[href^="mailto:"]::before {
+    content: "✉" / "";
+    font-size: 1.1em;
+  }
+}
